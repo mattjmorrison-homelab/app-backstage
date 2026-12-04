@@ -4,6 +4,7 @@ import adrPlugin from '@backstage-community/plugin-adr/alpha';
 import { navModule } from './modules/nav';
 import { homeModule } from './modules/home';
 import { signInPageModule } from './modules/signInPage';
+import { adrIndexPlugin } from './modules/adrIndex';
 
 export default createApp({
   features: [
@@ -12,5 +13,6 @@ export default createApp({
     navModule,
     homeModule,
     signInPageModule,
+    adrIndexPlugin,
   ],
 });

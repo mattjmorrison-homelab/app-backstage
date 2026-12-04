@@ -1,0 +1,1 @@
+export { adrIndexPlugin } from './adrIndexModule';
