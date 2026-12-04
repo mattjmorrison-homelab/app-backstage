@@ -1,0 +1,25 @@
+name: Rebuild
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: k8s-amd64
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build, test, and push a fresh image from main
+        uses: mattjmorrison-homelab/actions-k8s@bcd046d4581cc4ffce4de813396f81420ce32e30 # main
+        with:
+          service-account: app-backstage-job
+          image: gcr.io/kaniko-project/executor@sha256:4e7a52dd1f14872430652bb3b027405b8dfd17c4538751c620ac005741ef9698
+          shell: "false"
+          command: >-
+            --context=git://github.com/mattjmorrison-homelab/app-backstage.git#refs/heads/main
+            --dockerfile=Dockerfile --skip-unused-stages=true --target=release
+            --build-arg=COMMIT_SHA=${{ github.sha }}
+            --destination=registry.morrisons.site/app-backstage:${{ github.sha }}
+            --snapshot-mode=redo --use-new-run=true
+          secret-volume: app-backstage-zot-pull-secret:/kaniko/.docker
+          active-deadline-seconds: "1800"
